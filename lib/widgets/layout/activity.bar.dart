@@ -1,4 +1,5 @@
 import 'package:ankur_portfolio/constants/constants.dart';
+import 'package:ankur_portfolio/widgets/dialogs/theme.picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -98,6 +99,25 @@ class _ActivityBarState extends State<ActivityBar> {
               ),
             ),
             Gap(16),
+            SideTooltip(
+              message: "themes",
+              child: MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: () => showThemePickerDialog(context),
+                  child: SvgPicture.asset(
+                    "assets/svg/xyz.svg",
+                    width: 26,
+                    height: 26,
+                    // colorFilter: ColorFilter.mode(
+                    //   // theme.ICON_INACTIVE,
+                    //   BlendMode.srcIn,
+                    // ),
+                  ),
+                ),
+              ),
+            ),
+            const Gap(16),
             SideTooltip(
               message: "Settings · ",
               messageStatus: "Feature Upcoming",

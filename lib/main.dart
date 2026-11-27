@@ -7,6 +7,7 @@ import 'package:pdfrx/pdfrx.dart';
 // import 'package:device_preview/device_preview.dart';
 import 'package:ankur_portfolio/routing/app_router.dart';
 import 'package:provider/provider.dart';
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 
 Future<void> main() async {
   if (kIsWeb) {
@@ -19,19 +20,21 @@ Future<void> main() async {
 
   // runApp(MyApp());
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => TabManager(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => TabManager()), // <-- existing
+        ChangeNotifierProvider(
+          create: (_) => ThemeProvider(),
+        ), // <-- ADD THIS LINE
+      ],
       child: const MyApp(),
     ),
   );
-  
   // runApp(DevicePreview(
   //   enabled: !kReleaseMode,
   //   builder: (context) => MyApp(), // Wrap your app
   // ),);
 }
-
-
 
 extension on BasicMessageChannel<Object?> {
   void setMethodCallHandler(Future<Null> Function(dynamic call) param0) {}
@@ -42,14 +45,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = context.watch<ThemeProvider>();
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: "Ankur",
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: themeProvider.materialTheme,
       routerConfig: router,
     );
   }
 }
-

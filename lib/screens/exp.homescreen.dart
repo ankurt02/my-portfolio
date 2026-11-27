@@ -8,6 +8,7 @@ import 'package:ankur_portfolio/widgets/layout/task.bar.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart'; 
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 
 class HomeScreenExp extends StatefulWidget {
   final List<SocialProfile> profiles;
@@ -42,8 +43,9 @@ class _HomeScreenExpState extends State<HomeScreenExp> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.watch<ThemeProvider>().currentTheme;
     return Scaffold(
-      backgroundColor: const Color(0xFF181926),
+      backgroundColor: theme.EDITOR_BG,
       body: Column(
         children: [
           const TaskBar(),

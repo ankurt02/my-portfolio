@@ -9,6 +9,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:provider/provider.dart';
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 
 class ExplorerPanel extends StatefulWidget {
   final List<SocialProfile> profiles;
@@ -42,11 +44,12 @@ class _ExplorerPanelState extends State<ExplorerPanel> {
     final screenHeight = MediaQuery.of(context).size.height;
 
     final String currentLocation = GoRouterState.of(context).uri.toString();
+    final theme = context.watch<ThemeProvider>().currentTheme;
 
     return Container(
       margin: EdgeInsets.only(top: 2, right: 2, bottom: 2),
       decoration: BoxDecoration(
-        color: Color(0xFF1E2030),
+        color: theme.EXPLORER_BG,
         borderRadius: BorderRadius.only(
           topRight: ProjectBorders.layoutCornerRadius,
           bottomRight: ProjectBorders.layoutCornerRadius
