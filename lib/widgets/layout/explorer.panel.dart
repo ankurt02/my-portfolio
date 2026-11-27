@@ -1,3 +1,4 @@
+import 'package:ankur_portfolio/constants/constants.dart';
 import 'package:ankur_portfolio/constants/project.colors.dart';
 import 'package:ankur_portfolio/providers/tab.management.dart';
 import 'package:ankur_portfolio/screens/links/socials.dart';
@@ -46,7 +47,10 @@ class _ExplorerPanelState extends State<ExplorerPanel> {
       margin: EdgeInsets.only(top: 2, right: 2, bottom: 2),
       decoration: BoxDecoration(
         color: Color(0xFF1E2030),
-        borderRadius: BorderRadius.only(topRight: Radius.circular(8), bottomRight: Radius.circular(8)),
+        borderRadius: BorderRadius.only(
+          topRight: ProjectBorders.layoutCornerRadius,
+          bottomRight: ProjectBorders.layoutCornerRadius
+        ),
         // border: Border.all(
           // color: Colors.lightGreenAccent,
         //   width: WidthBrd().widthOfBorder,
@@ -55,13 +59,14 @@ class _ExplorerPanelState extends State<ExplorerPanel> {
           bottom: BorderSide(color: Color(0xFF5b6078), width: 0.5),
           right: BorderSide(color: Color(0xFF5b6078), width: 0.5),
           top: BorderSide(color: Color(0xFF5b6078), width: 0.5),
-          left: BorderSide(color: Color(0xFF5b6078), width: 0.15),
+          left: BorderSide(color: Color(0xFF5b6078), width: 0.3),
         )
       ),
       width: screenWidth * (280 / 1920),
       height: screenHeight - 48,
       child: SingleChildScrollView(
         child: Container(
+          // color: Color(0xFF24273A),
           // decoration: BoxDecoration(
           //   border: Border.all(
           //     color: Colors.pink,
@@ -72,12 +77,12 @@ class _ExplorerPanelState extends State<ExplorerPanel> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 8, top: 6),
+                padding: const EdgeInsets.only(left: 8, top: 6, bottom: 2),
                 child: Text(
-                  "ankur_portolio",
-                  style: GoogleFonts.roboto(
+                  "ankur_portfolio",
+                  style: GoogleFonts.robotoFlex(
                     color: ProjectColors.primaryThemePurple,
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500,
 
                   ),

@@ -18,7 +18,7 @@ class Links {
 class ProjectBorders {
   ProjectBorders._();
   static final double widthOfBorder = 0;
-  static final Radius layoutCornerRadius = Radius.circular(8);
+  static final Radius layoutCornerRadius = Radius.circular(10);
 }
 
 class PaddingMarginLayout {

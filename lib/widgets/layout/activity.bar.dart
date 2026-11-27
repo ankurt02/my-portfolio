@@ -32,17 +32,21 @@ class _ActivityBarState extends State<ActivityBar> {
         color: Color(0xFF181926),
         borderRadius: BorderRadius.only(
           topLeft: ProjectBorders.layoutCornerRadius, 
-          bottomLeft: ProjectBorders.layoutCornerRadius
+          bottomLeft: ProjectBorders.layoutCornerRadius,
+          topRight: widget.isOpen ? Radius.zero : ProjectBorders.layoutCornerRadius,
+          bottomRight: widget.isOpen ? Radius.zero : ProjectBorders.layoutCornerRadius
         ),
         border: Border(
           bottom: BorderSide(color: Color(0xFF5b6078), width: 0.5),
           left: BorderSide(color: Color(0xFF5b6078), width: 0.5),
-          top: BorderSide(color: Color(0xFF5b6078), width: 0.5)
+          top: BorderSide(color: Color(0xFF5b6078), width: 0.5),
+          right: widget.isOpen ? BorderSide.none : BorderSide(color: Color(0xFF5b6078), width: 0.5),
+          
         ),
       ),
-      width: screenWidth * (48 / 1920),
+      width: screenWidth * (54 / 1920),
       child: Padding(
-        padding: const EdgeInsets.only(top: 8, left: 8, right: 8, bottom: 12),
+        padding: const EdgeInsets.only(top: 10, left: 8, right: 8, bottom: 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -56,7 +60,7 @@ class _ActivityBarState extends State<ActivityBar> {
                   weight: 1,
                   fill: 1,
                   color: widget.isOpen ? Colors.white : Colors.grey.shade200,
-                  size: 22,
+                  size: 24,
                 ),
               ),
             ),
@@ -73,7 +77,7 @@ class _ActivityBarState extends State<ActivityBar> {
                   weight: 1,
                   fill: 1,
                   color: widget.isOpen ? Colors.white : Colors.grey.shade200,
-                  size: 22,
+                  size: 24,
                 ),
               ),
             ),
@@ -89,7 +93,7 @@ class _ActivityBarState extends State<ActivityBar> {
                   Bootstrap.person_circle,
                   weight: 1.5,
                   color: Colors.grey.shade200,
-                  size: 22,
+                  size: 24,
                 ),
               ),
             ),
@@ -101,8 +105,8 @@ class _ActivityBarState extends State<ActivityBar> {
                 onTap: widget.onHomeTap,
                 child: SvgPicture.asset(
                   "assets/svg/settings01.svg",
-                  width: 22,
-                  height: 22,
+                  width: 24,
+                  height: 24,
                   colorFilter: ColorFilter.mode(
                     Colors.grey.shade200,
                     BlendMode.srcIn,

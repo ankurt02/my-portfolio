@@ -30,8 +30,8 @@ class _TaskBarState extends State<TaskBar> {
             padding: const EdgeInsets.only(left: 16),
             child: SvgPicture.asset(
                 "assets/svg/vscode.svg",
-                height: 22,
-                width: 22,
+                height: 20,
+                width: 20,
               ),
           ),
           
