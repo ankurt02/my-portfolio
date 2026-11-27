@@ -1,9 +1,11 @@
 import 'package:ankur_portfolio/constants/constants.dart';
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 import 'package:ankur_portfolio/widgets/buttons/gradient.button.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class EncryptIt extends StatefulWidget {
@@ -24,6 +26,7 @@ class _EncryptItState extends State<EncryptIt> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.watch<ThemeProvider>().currentTheme;
     return Container(
       decoration: const BoxDecoration(
         color: Color(0xFFE0E0E0),
@@ -75,7 +78,7 @@ class _EncryptItState extends State<EncryptIt> {
                 const Gap(8),
                 GradientBorderButton(
                   title: "Try Live Demo",
-                  icon: const Icon(Icons.keyboard_arrow_right_rounded),
+                  icon: Icon(Icons.keyboard_arrow_right_rounded, color: theme.GRADIENT_BUTTON_ICON,),
                   onTap: _launchProjectUrl,
                 ),
                 Gap(32)

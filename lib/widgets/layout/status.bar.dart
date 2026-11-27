@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 
 class StatusBar extends StatefulWidget {
   const StatusBar({super.key});
@@ -14,8 +16,9 @@ class _StatusBarState extends State<StatusBar> {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
+    final theme = context.watch<ThemeProvider>().currentTheme;
     return Container(
-      decoration: BoxDecoration(color: const Color(0xFF181926), 
+      decoration: BoxDecoration(color: theme.STATUS_BAR_BG, 
       // border: Border.all(color: Colors.orange, width: WidthBrd().widthOfBorder)
       ),
       height: 24,

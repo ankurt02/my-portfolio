@@ -3,7 +3,7 @@ import 'package:ankur_portfolio/themes/app.themes.dart';
 
 class ThemeProvider extends ChangeNotifier {
   // Default to your current portfolio theme
-  AppThemePalette _currentTheme = AppThemes.CURRENT_THEME;
+  AppThemePalette _currentTheme = AppThemes.VS_CODE_ABYSS;
 
   AppThemePalette get currentTheme => _currentTheme;
   ThemeData get materialTheme => _currentTheme.toMaterialTheme();

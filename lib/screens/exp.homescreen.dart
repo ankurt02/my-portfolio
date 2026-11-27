@@ -45,7 +45,7 @@ class _HomeScreenExpState extends State<HomeScreenExp> {
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>().currentTheme;
     return Scaffold(
-      backgroundColor: theme.EDITOR_BG,
+      backgroundColor: theme.SHELL_BG,
       body: Column(
         children: [
           const TaskBar(),

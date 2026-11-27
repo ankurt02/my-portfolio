@@ -1,9 +1,7 @@
-// ignore_for_file: non_constant_identifier_names, constant_identifier_names, camel_case_types
-
 import 'package:flutter/material.dart';
 
 enum APP_THEME_TYPE {
-  VSCODE_THEME,
+  VS_CODE_ABYSS,
   MODERN_UI,
   DARK_THEME,
   HALLOWEEN_THEME,
@@ -21,6 +19,7 @@ class AppThemePalette {
   final String CODE_FONT;
 
   // --- LAYOUT BACKGROUNDS ---
+  final Color SHELL_BG;
   final Color ACTIVITY_BAR_BG;
   final Color EXPLORER_BG;
   final Color EDITOR_BG;
@@ -51,6 +50,8 @@ class AppThemePalette {
   // --- ICON COLORS ---
   final Color ICON_ACTIVE;
   final Color ICON_INACTIVE;
+  final dynamic ACTIVITY_BAR_ICONS;
+  final Color GRADIENT_BUTTON_ICON;
 
   const AppThemePalette({
     required this.TYPE,
@@ -59,6 +60,7 @@ class AppThemePalette {
     required this.BRIGHTNESS,
     required this.PRIMARY_FONT,
     required this.CODE_FONT,
+    required this.SHELL_BG,
     required this.ACTIVITY_BAR_BG,
     required this.EXPLORER_BG,
     required this.EDITOR_BG,
@@ -81,20 +83,23 @@ class AppThemePalette {
     required this.TERMINAL_PROMPT_COLOR,
     required this.ICON_ACTIVE,
     required this.ICON_INACTIVE,
+    required this.ACTIVITY_BAR_ICONS,
+    required this.GRADIENT_BUTTON_ICON,
   });
 
-  /// Converts this palette into a Flutter Material ThemeData
   ThemeData toMaterialTheme() {
     return ThemeData(
       brightness: BRIGHTNESS,
-      scaffoldBackgroundColor: EDITOR_BG,
+      scaffoldBackgroundColor: SHELL_BG, // <-- Fixes gap color globally
+      canvasColor: SHELL_BG,
       fontFamily: PRIMARY_FONT,
       colorScheme: ColorScheme(
         brightness: BRIGHTNESS,
         primary: PRIMARY_ACCENT,
         onPrimary: BRIGHTNESS == Brightness.dark ? Colors.white : Colors.black,
         secondary: SECONDARY_ACCENT,
-        onSecondary: BRIGHTNESS == Brightness.dark ? Colors.white : Colors.black,
+        onSecondary:
+            BRIGHTNESS == Brightness.dark ? Colors.white : Colors.black,
         error: const Color(0xFFEF4444),
         onError: Colors.white,
         surface: CARD_BG,
@@ -114,7 +119,7 @@ class AppThemePalette {
 }
 
 class AppThemes {
-  // 1. MODERN UI THEME (Deep Slate + Crisp Indigo/Cyan)
+  // 1. MODERN UI
   static const AppThemePalette MODERN_UI = AppThemePalette(
     TYPE: APP_THEME_TYPE.MODERN_UI,
     THEME_NAME: 'MODERN UI',
@@ -122,11 +127,12 @@ class AppThemes {
     BRIGHTNESS: Brightness.dark,
     PRIMARY_FONT: 'Inter',
     CODE_FONT: 'Courier',
+    SHELL_BG: Color(0xFF060A14),
     ACTIVITY_BAR_BG: Color(0xFF0B1120),
     EXPLORER_BG: Color(0xFF0F172A),
     EDITOR_BG: Color(0xFF111827),
-    TASK_BAR_BG: Color(0xFF0B1120),
-    STATUS_BAR_BG: Color(0xFF1E293B),
+    TASK_BAR_BG: Color(0xFF060A14),
+    STATUS_BAR_BG: Color(0xFF0B1120),
     TAB_BAR_BG: Color(0xFF0F172A),
     TAB_ACTIVE_BG: Color(0xFF111827),
     TAB_INACTIVE_BG: Color(0xFF0F172A),
@@ -136,17 +142,19 @@ class AppThemes {
     DIALOG_BG: Color(0xFF151F32),
     HOVER_BG: Color(0xFF26354D),
     BORDER_COLOR: Color(0xFF334155),
-    PRIMARY_ACCENT: Color(0xFF6366F1),   // Indigo
-    SECONDARY_ACCENT: Color(0xFF22D3EE), // Cyan
+    PRIMARY_ACCENT: Color(0xFF6366F1),
+    SECONDARY_ACCENT: Color(0xFF22D3EE),
     TEXT_PRIMARY: Color(0xFFF8FAFC),
     TEXT_SECONDARY: Color(0xFFCBD5E1),
     TEXT_MUTED: Color(0xFF64748B),
     TERMINAL_PROMPT_COLOR: Color(0xFF38BDF8),
     ICON_ACTIVE: Color(0xFFFFFFFF),
     ICON_INACTIVE: Color(0xFF94A3B8),
+    ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
+    GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
   );
 
-  // 2. DARK THEME (Classic VS Code Pure Dark)
+  // 2. DARK THEME
   static const AppThemePalette DARK_THEME = AppThemePalette(
     TYPE: APP_THEME_TYPE.DARK_THEME,
     THEME_NAME: 'DARK THEME',
@@ -154,10 +162,11 @@ class AppThemes {
     BRIGHTNESS: Brightness.dark,
     PRIMARY_FONT: 'Roboto',
     CODE_FONT: 'Courier',
+    SHELL_BG: Color(0xFF0A0A0A),
     ACTIVITY_BAR_BG: Color(0xFF181818),
     EXPLORER_BG: Color(0xFF1F1F1F),
     EDITOR_BG: Color(0xFF121212),
-    TASK_BAR_BG: Color(0xFF181818),
+    TASK_BAR_BG: Color(0xFF0A0A0A),
     STATUS_BAR_BG: Color(0xFF007ACC),
     TAB_BAR_BG: Color(0xFF181818),
     TAB_ACTIVE_BG: Color(0xFF121212),
@@ -167,7 +176,7 @@ class AppThemes {
     CARD_BG: Color(0xFF1E1E1E),
     DIALOG_BG: Color(0xFF1C1C1C),
     HOVER_BG: Color(0xFF2A2D2E),
-    BORDER_COLOR: Color(0xFF2E2E2E),
+    BORDER_COLOR: Color(0xFF3A3A3A),
     PRIMARY_ACCENT: Color(0xFF007ACC),
     SECONDARY_ACCENT: Color(0xFF4EC9B0),
     TEXT_PRIMARY: Color(0xFFE5E5E5),
@@ -176,19 +185,22 @@ class AppThemes {
     TERMINAL_PROMPT_COLOR: Color(0xFF4AF626),
     ICON_ACTIVE: Color(0xFFFFFFFF),
     ICON_INACTIVE: Color(0xFF9E9E9E),
+    ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
+    GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
   );
 
-  // 3. CURRENT THEME (Your existing Midnight Blue / Catppuccin Macchiato colors)
-  static const AppThemePalette CURRENT_THEME = AppThemePalette(
-    TYPE: APP_THEME_TYPE.VSCODE_THEME,
+  // 3. CURRENT THEME (Your existing midnight blue palette)
+  static const AppThemePalette VS_CODE_ABYSS = AppThemePalette(
+    TYPE: APP_THEME_TYPE.VS_CODE_ABYSS,
     THEME_NAME: 'CURRENT THEME',
     THEME_SUBTITLE: 'Original midnight blue portfolio palette',
     BRIGHTNESS: Brightness.dark,
     PRIMARY_FONT: 'Roboto',
     CODE_FONT: 'Courier',
+    SHELL_BG: Color(0xFF181926),
     ACTIVITY_BAR_BG: Color(0xFF181926),
     EXPLORER_BG: Color(0xFF1E2030),
-    EDITOR_BG: Color(0xFF24273A),
+    EDITOR_BG: Color(0xFF181926),
     TASK_BAR_BG: Color(0xFF181926),
     STATUS_BAR_BG: Color(0xFF181926),
     TAB_BAR_BG: Color(0xFF1E2030),
@@ -199,18 +211,20 @@ class AppThemes {
     CARD_BG: Color(0xFF1E2030),
     DIALOG_BG: Color(0xFF1E2030),
     HOVER_BG: Color(0xFF363A4F),
-    BORDER_COLOR: Color(0xFF363A4F),
-    PRIMARY_ACCENT: Color(0xFF007ACC),
+    BORDER_COLOR: Color(0xFF5B6078),
+    PRIMARY_ACCENT: Color(0xFF8AADF4),
     SECONDARY_ACCENT: Color(0xFFB7BDF8),
-    TEXT_PRIMARY: Color(0xFFCAD3F5),
-    TEXT_SECONDARY: Color(0xFFA5ADCB),
+    TEXT_PRIMARY: Color(0xFFC6A0F6),
+    TEXT_SECONDARY: Color(0xFFD8E1EC),
     TEXT_MUTED: Color(0xFF8087A2),
     TERMINAL_PROMPT_COLOR: Color(0xFF4AF626),
     ICON_ACTIVE: Color(0xFFFFFFFF),
     ICON_INACTIVE: Color(0xFFEEEEEE),
+    ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
+    GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
   );
 
-  // 4. HALLOWEEN THEME (Spooky Midnight Purple + Pumpkin Orange + Toxic Green)
+  // 4. HALLOWEEN THEME
   static const AppThemePalette HALLOWEEN_THEME = AppThemePalette(
     TYPE: APP_THEME_TYPE.HALLOWEEN_THEME,
     THEME_NAME: 'HALLOWEEN',
@@ -218,11 +232,12 @@ class AppThemes {
     BRIGHTNESS: Brightness.dark,
     PRIMARY_FONT: 'Roboto',
     CODE_FONT: 'Courier',
+    SHELL_BG: Color(0xFF0A060E),
     ACTIVITY_BAR_BG: Color(0xFF140D1B),
     EXPLORER_BG: Color(0xFF1B1224),
     EDITOR_BG: Color(0xFF120B18),
     TASK_BAR_BG: Color(0xFF140D1B),
-    STATUS_BAR_BG: Color(0xFFFF7518), // Pumpkin Orange
+    STATUS_BAR_BG: Color(0xFFFF7518),
     TAB_BAR_BG: Color(0xFF1B1224),
     TAB_ACTIVE_BG: Color(0xFF120B18),
     TAB_INACTIVE_BG: Color(0xFF21162C),
@@ -232,17 +247,19 @@ class AppThemes {
     DIALOG_BG: Color(0xFF1E1329),
     HOVER_BG: Color(0xFF322145),
     BORDER_COLOR: Color(0xFF4A2C63),
-    PRIMARY_ACCENT: Color(0xFFFF7518),   // Pumpkin Orange
-    SECONDARY_ACCENT: Color(0xFF9D4EDD), // Witch Purple
-    TEXT_PRIMARY: Color(0xFFF5EFE6),     // Ghostly Off-White
+    PRIMARY_ACCENT: Color(0xFFFF7518),
+    SECONDARY_ACCENT: Color(0xFF9D4EDD),
+    TEXT_PRIMARY: Color(0xFFF5EFE6),
     TEXT_SECONDARY: Color(0xFFD6C7E3),
     TEXT_MUTED: Color(0xFF8E7AA3),
-    TERMINAL_PROMPT_COLOR: Color(0xFF7CFC00), // Toxic Slime Green
+    TERMINAL_PROMPT_COLOR: Color(0xFF7CFC00),
     ICON_ACTIVE: Color(0xFFFF7518),
     ICON_INACTIVE: Color(0xFFCBB8DE),
+    ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
+    GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
   );
 
-  // 5. LIGHT THEME (Minimalistic Monochrome — White, Off-White, Greys, Black)
+  // 5. LIGHT THEME (Minimalistic Monochrome)
   static const AppThemePalette LIGHT_THEME = AppThemePalette(
     TYPE: APP_THEME_TYPE.LIGHT_THEME,
     THEME_NAME: 'LIGHT MINIMAL',
@@ -250,11 +267,12 @@ class AppThemes {
     BRIGHTNESS: Brightness.light,
     PRIMARY_FONT: 'Inter',
     CODE_FONT: 'Courier',
+    SHELL_BG: Color(0xFFDCDCDC),
     ACTIVITY_BAR_BG: Color(0xFFECECEC),
-    EXPLORER_BG: Color(0xFFF5F5F5),      // Off-white
-    EDITOR_BG: Color(0xFFFFFFFF),        // Pure White
+    EXPLORER_BG: Color(0xFFF5F5F5),
+    EDITOR_BG: Color(0xFFFFFFFF),
     TASK_BAR_BG: Color(0xFFE5E5E5),
-    STATUS_BAR_BG: Color(0xFF1A1A1A),    // Matte Black bar for crisp contrast
+    STATUS_BAR_BG: Color(0xFF1A1A1A),
     TAB_BAR_BG: Color(0xFFF2F2F2),
     TAB_ACTIVE_BG: Color(0xFFFFFFFF),
     TAB_INACTIVE_BG: Color(0xFFEAEAEA),
@@ -263,19 +281,21 @@ class AppThemes {
     CARD_BG: Color(0xFFF7F7F7),
     DIALOG_BG: Color(0xFFFFFFFF),
     HOVER_BG: Color(0xFFE4E4E4),
-    BORDER_COLOR: Color(0xFFD6D6D6),
-    PRIMARY_ACCENT: Color(0xFF111111),   // Deep Black
-    SECONDARY_ACCENT: Color(0xFF525252), // Charcoal Grey
+    BORDER_COLOR: Color(0xFFCCCCCC),
+    PRIMARY_ACCENT: Color(0xFF111111),
+    SECONDARY_ACCENT: Color(0xFF525252),
     TEXT_PRIMARY: Color(0xFF141414),
     TEXT_SECONDARY: Color(0xFF4A4A4A),
     TEXT_MUTED: Color(0xFF8A8A8A),
     TERMINAL_PROMPT_COLOR: Color(0xFF111111),
     ICON_ACTIVE: Color(0xFF000000),
-    ICON_INACTIVE: Color(0xFF666666),
+    ICON_INACTIVE: Color(0xFF555555),
+    ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
+    GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
   );
 
   static const List<AppThemePalette> ALL_THEMES = [
-    CURRENT_THEME,
+    VS_CODE_ABYSS,
     MODERN_UI,
     DARK_THEME,
     HALLOWEEN_THEME,

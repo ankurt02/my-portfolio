@@ -1,6 +1,8 @@
 import 'package:ankur_portfolio/constants/project.colors.dart';
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:provider/provider.dart';
 
 class ExplorerPanelCardOne extends StatefulWidget {
   final IconData iconName;
@@ -31,6 +33,7 @@ class _ExplorerPanelCardOneState extends State<ExplorerPanelCardOne> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.watch<ThemeProvider>().currentTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -60,7 +63,7 @@ class _ExplorerPanelCardOneState extends State<ExplorerPanelCardOne> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.grey.shade300,
+                    color: theme.TEXT_SECONDARY,
                     decoration: TextDecoration.none,
                     fontWeight: FontWeight.w400,
                   ),

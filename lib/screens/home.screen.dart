@@ -1,9 +1,11 @@
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 import 'package:ankur_portfolio/widgets/bg/grid.painter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:icons_plus/icons_plus.dart';
+import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,10 +17,11 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
+    final theme = context.watch<ThemeProvider>().currentTheme;
     double sWidth = 272;
 
     return Scaffold(
-      backgroundColor: Color(0xFF121212), // Main dark background color
+      backgroundColor: theme.EDITOR_BG,   // Main dark background color
       body: Stack(
         children: [
           // LAYER 1: The Grid Background

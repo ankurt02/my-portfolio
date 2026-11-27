@@ -21,7 +21,7 @@ class EditorArea extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         margin: EdgeInsets.only(top: 2, left: 4, bottom: 2, right: 4),
         decoration: BoxDecoration(
-          // color: const Color(0xFFFFC107),
+          // color: const Color(0xFF24273A),
           borderRadius: BorderRadius.all(ProjectBorders.layoutCornerRadius),
           // border: Border.all(
           //   color: Colors.yellow,
@@ -31,10 +31,10 @@ class EditorArea extends StatelessWidget {
         foregroundDecoration: BoxDecoration(
           borderRadius: BorderRadius.all(ProjectBorders.layoutCornerRadius),
           border: Border(
-            bottom: BorderSide(color: Color(0xFF5b6078), width: 0.5),
-            left: BorderSide(color: Color(0xFF5b6078), width: 0.5),
-            top: BorderSide(color: Color(0xFF5b6078), width: 0.5),
-            right: BorderSide(color: Color(0xFF5b6078), width: 0.5),
+            bottom: BorderSide(color: theme.BORDER_COLOR, width: 0.5),
+            left: BorderSide(color: theme.BORDER_COLOR, width: 0.5),
+            top: BorderSide(color: theme.BORDER_COLOR, width: 0.5),
+            right: BorderSide(color: theme.BORDER_COLOR, width: 0.5),
           ),
         ),
         width: screenWidth * (1540 / 1920),

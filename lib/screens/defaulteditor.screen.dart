@@ -1,9 +1,11 @@
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 import 'package:ankur_portfolio/widgets/clock/analog.clock.dart';
 import 'package:ankur_portfolio/widgets/clock/face.type.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class DefaultEditorScreen extends StatefulWidget {
   const DefaultEditorScreen({super.key});
@@ -15,9 +17,10 @@ class DefaultEditorScreen extends StatefulWidget {
 class _DefaultEditorScreenState extends State<DefaultEditorScreen> {
   @override
   Widget build(BuildContext context) {
+    final theme = context.watch<ThemeProvider>().currentTheme;
     // no need for the screen size, as it takes that of the parent
     return Material(
-      color: Color(0xFF000C18),
+      color: theme.EDITOR_BG,
       
       // color: Colors.white,
       child: Row(

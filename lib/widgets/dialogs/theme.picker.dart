@@ -7,6 +7,7 @@ void showThemePickerDialog(BuildContext context) {
   showDialog(
     context: context,
     barrierColor: Colors.black54,
+    useRootNavigator: true,
     builder: (context) => const _ThemePickerDialog(),
   );
 }

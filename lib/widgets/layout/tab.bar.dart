@@ -1,4 +1,5 @@
 import 'package:ankur_portfolio/providers/tab.management.dart';
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
@@ -10,6 +11,7 @@ class EditorTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.watch<ThemeProvider>().currentTheme;
     return Consumer<TabManager>(
       builder: (context, tabManager, child) {
         if (tabManager.tabs.isEmpty) {
@@ -19,7 +21,7 @@ class EditorTabBar extends StatelessWidget {
         return Container(
           height: 30,
           decoration: BoxDecoration(
-            color: Color(0xFF24273a),
+            color: theme.EDITOR_BG,
             border: Border(
               bottom: BorderSide(
                 color: Color(0xFF1E2030),

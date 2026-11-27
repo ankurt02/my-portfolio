@@ -9,7 +9,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:provider/provider.dart';
 import 'package:ankur_portfolio/providers/theme.provider.dart';
 
 class ExplorerPanel extends StatefulWidget {
@@ -59,10 +58,10 @@ class _ExplorerPanelState extends State<ExplorerPanel> {
         //   width: WidthBrd().widthOfBorder,
         // ),
         border: Border(
-          bottom: BorderSide(color: Color(0xFF5b6078), width: 0.5),
-          right: BorderSide(color: Color(0xFF5b6078), width: 0.5),
-          top: BorderSide(color: Color(0xFF5b6078), width: 0.5),
-          left: BorderSide(color: Color(0xFF5b6078), width: 0.3),
+          bottom: BorderSide(color: theme.BORDER_COLOR, width: 0.5),
+          right: BorderSide(color: theme.BORDER_COLOR, width: 0.5),
+          top: BorderSide(color: theme.BORDER_COLOR, width: 0.5),
+          left: BorderSide(color: theme.BORDER_COLOR, width: 0.3),
         )
       ),
       width: screenWidth * (280 / 1920),
@@ -84,7 +83,7 @@ class _ExplorerPanelState extends State<ExplorerPanel> {
                 child: Text(
                   "ankur_portfolio",
                   style: GoogleFonts.robotoFlex(
-                    color: ProjectColors.primaryThemePurple,
+                    color: theme.TEXT_PRIMARY,
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
 

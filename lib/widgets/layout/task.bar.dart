@@ -3,6 +3,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:icons_plus/icons_plus.dart';
+import 'package:ankur_portfolio/providers/theme.provider.dart';
+import 'package:provider/provider.dart';
 
 class TaskBar extends StatefulWidget {
   const TaskBar({super.key});
@@ -14,35 +16,32 @@ class TaskBar extends StatefulWidget {
 class _TaskBarState extends State<TaskBar> {
   @override
   Widget build(BuildContext context) {
-
+    final theme = context.watch<ThemeProvider>().currentTheme;
     final screenWidth = MediaQuery.of(context).size.width;
     return Container(
       height: 32,
       width: screenWidth,
-      decoration: BoxDecoration(
-        color: const Color(0xFF181926)
-      ),
-
+      decoration: BoxDecoration(color: theme.TASK_BAR_BG),
 
       child: Row(
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 16),
             child: SvgPicture.asset(
-                "assets/svg/vscode.svg",
-                height: 20,
-                width: 20,
-              ),
+              "assets/svg/vscode.svg",
+              height: 20,
+              width: 20,
+            ),
           ),
-          
+
           Spacer(),
 
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 160),
+            padding: EdgeInsets.symmetric(horizontal: 145),
             decoration: BoxDecoration(
-              color: Color(0xFF252736),
+              color: theme.CARD_BG,
               // border: Border.all(
-              //   color: Color(0XFFC6A0F6),
+              //   color: theme.BORDER_COLOR,
               // ),
               borderRadius: BorderRadius.circular(4),
             ),
@@ -51,27 +50,27 @@ class _TaskBarState extends State<TaskBar> {
                 Transform.flip(
                   flipX: true,
                   child: Icon(
-                  FontAwesome.magnifying_glass_solid,
-                  color: Colors.grey.shade300,
-                  weight: 0.5,
-                  fontWeight: FontWeight.w100,
-                  size: 12,
+                    FontAwesome.magnifying_glass_solid,
+                    color: Colors.grey.shade300,
+                    weight: 0.5,
+                    fontWeight: FontWeight.w100,
+                    size: 12,
                   ),
                 ),
-              Gap(14),
+                Gap(14),
                 Text(
                   "ankur_tiwary",
                   style: GoogleFonts.roboto(
-                    color: Colors.grey.shade300,
+                    color: theme.TEXT_SECONDARY,
                     fontSize: 13,
-                    fontWeight: FontWeight.w400
+                    fontWeight: FontWeight.w400,
                   ),
                 ),
               ],
             ),
           ),
 
-          Spacer()         
+          Spacer(),
         ],
       ),
     );

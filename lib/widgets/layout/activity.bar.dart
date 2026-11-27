@@ -1,4 +1,5 @@
 import 'package:ankur_portfolio/constants/constants.dart';
+import 'package:ankur_portfolio/providers/theme.provider.dart';
 import 'package:ankur_portfolio/widgets/dialogs/theme.picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:ankur_portfolio/widgets/tooltip/side.tooltip.dart';
+import 'package:provider/provider.dart';
 
 class ActivityBar extends StatefulWidget {
   final VoidCallback onToggle;
@@ -27,6 +29,7 @@ class _ActivityBarState extends State<ActivityBar> {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
+    final theme = context.watch<ThemeProvider>().currentTheme;
     return Container(
       margin: EdgeInsets.only(top: 2, left: 4, bottom: 2),
       decoration: BoxDecoration(
@@ -60,7 +63,7 @@ class _ActivityBarState extends State<ActivityBar> {
                   Bootstrap.file_earmark,
                   weight: 1,
                   fill: 1,
-                  color: widget.isOpen ? Colors.white : Colors.grey.shade200,
+                  color: widget.isOpen ?Colors.white : theme.ACTIVITY_BAR_ICONS,
                   size: 24,
                 ),
               ),
@@ -77,7 +80,7 @@ class _ActivityBarState extends State<ActivityBar> {
                   Bootstrap.terminal,
                   weight: 1,
                   fill: 1,
-                  color: widget.isOpen ? Colors.white : Colors.grey.shade200,
+                  color: theme.ACTIVITY_BAR_ICONS,
                   size: 24,
                 ),
               ),
@@ -93,26 +96,27 @@ class _ActivityBarState extends State<ActivityBar> {
                 child: Icon(
                   Bootstrap.person_circle,
                   weight: 1.5,
-                  color: Colors.grey.shade200,
+                  color: theme.ACTIVITY_BAR_ICONS,
                   size: 24,
                 ),
               ),
             ),
             Gap(16),
-            SideTooltip(
+           SideTooltip(
               message: "themes",
               child: MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () => showThemePickerDialog(context),
                   child: SvgPicture.asset(
-                    "assets/svg/xyz.svg",
-                    width: 26,
-                    height: 26,
-                    // colorFilter: ColorFilter.mode(
-                    //   // theme.ICON_INACTIVE,
-                    //   BlendMode.srcIn,
-                    // ),
+                    "assets/svg/color-swatch-svgrepo-com.svg",
+                    width: 24,
+                    height: 24,
+                    colorFilter: ColorFilter.mode(
+                      theme.ICON_INACTIVE,
+                      BlendMode.srcIn,
+                    ),
                   ),
                 ),
               ),
@@ -128,7 +132,7 @@ class _ActivityBarState extends State<ActivityBar> {
                   width: 24,
                   height: 24,
                   colorFilter: ColorFilter.mode(
-                    Colors.grey.shade200,
+                    theme.ACTIVITY_BAR_ICONS,
                     BlendMode.srcIn,
                   ),
                 ),
