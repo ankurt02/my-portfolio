@@ -18,6 +18,7 @@ class _DefaultEditorScreenState extends State<DefaultEditorScreen> {
     // no need for the screen size, as it takes that of the parent
     return Material(
       color: Color(0xFF000C18),
+      
       // color: Colors.white,
       child: Row(
         children: [

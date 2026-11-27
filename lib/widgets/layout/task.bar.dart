@@ -20,7 +20,7 @@ class _TaskBarState extends State<TaskBar> {
       height: 32,
       width: screenWidth,
       decoration: BoxDecoration(
-        color: const Color(0xFF1E2030)
+        color: const Color(0xFF181926)
       ),
 
 
@@ -34,16 +34,17 @@ class _TaskBarState extends State<TaskBar> {
                 width: 22,
               ),
           ),
+          
           Spacer(),
 
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 200),
+            padding: EdgeInsets.symmetric(horizontal: 160),
             decoration: BoxDecoration(
-              color: Color(0xFF464646),
-              border: Border.all(
-                color: Color(0XFF5a5a5a),
-              ),
-              borderRadius: BorderRadius.circular(6),
+              color: Color(0xFF252736),
+              // border: Border.all(
+              //   color: Color(0XFFC6A0F6),
+              // ),
+              borderRadius: BorderRadius.circular(4),
             ),
             child: Row(
               children: [
@@ -51,13 +52,13 @@ class _TaskBarState extends State<TaskBar> {
                   flipX: true,
                   child: Icon(
                   FontAwesome.magnifying_glass_solid,
-                  color: Colors.grey.shade400,
-                  weight: 0.75,
+                  color: Colors.grey.shade300,
+                  weight: 0.5,
                   fontWeight: FontWeight.w100,
-                  size: 14,
+                  size: 12,
                   ),
                 ),
-              Gap(12),
+              Gap(14),
                 Text(
                   "ankur_tiwary",
                   style: GoogleFonts.roboto(

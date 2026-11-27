@@ -15,7 +15,9 @@ class _StatusBarState extends State<StatusBar> {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     return Container(
-      decoration: BoxDecoration(color: const Color(0xFF181926)),
+      decoration: BoxDecoration(color: const Color(0xFF181926), 
+      // border: Border.all(color: Colors.orange, width: WidthBrd().widthOfBorder)
+      ),
       height: 24,
       width: screenWidth,
 
@@ -107,7 +109,7 @@ class _StatusBarState extends State<StatusBar> {
           Row(
             children: [
               Text(
-                "v1.76.32-release",
+                "v1.78.00-release",
                 style: GoogleFonts.robotoMono(
                   fontSize: 12,
                   color: Colors.grey.shade300,
@@ -118,7 +120,7 @@ class _StatusBarState extends State<StatusBar> {
               Gap(30),
 
               Text(
-                "host : github-pages / firebase",
+                "host : firebase",
                 style: GoogleFonts.robotoMono(
                   fontSize: 12,
                   color: Colors.grey.shade300,

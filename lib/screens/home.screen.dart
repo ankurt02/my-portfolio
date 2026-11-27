@@ -18,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
     double sWidth = 272;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF121212), // Main dark background color
+      backgroundColor: Color(0xFF121212), // Main dark background color
       body: Stack(
         children: [
           // LAYER 1: The Grid Background

@@ -10,6 +10,7 @@ import 'package:ankur_portfolio/screens/links/socials.dart';
 import 'package:ankur_portfolio/screens/links/twitter.screen.dart';
 import 'package:ankur_portfolio/screens/misc/miscellaneous.screen.dart';
 import 'package:ankur_portfolio/screens/misc/research.paper.dart';
+import 'package:ankur_portfolio/screens/pdf/certificate.amd.dart';
 import 'package:ankur_portfolio/screens/pdf/certificate.azure.dart';
 import 'package:ankur_portfolio/screens/pdf/certificate.oracle.dart';
 import 'package:ankur_portfolio/screens/pdf/certificateAI.oracle.dart';
@@ -139,6 +140,10 @@ final router = GoRouter(
         GoRoute(
           path: '/certificates/oracle-ai',
           pageBuilder: (context, state) => NoTransitionPage(child: const CertificateOracleAI()),
+        ),
+        GoRoute(
+          path: '/certificates/amd',
+          pageBuilder: (context, state) => NoTransitionPage(child: const CertificateAMD()),
         ),
         GoRoute(
           path: '/misc',

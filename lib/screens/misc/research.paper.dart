@@ -30,7 +30,7 @@ class _ResearchPaperViewState extends State<ResearchPaperView> {
         runSpacing: 60,
         children: [
           SideTooltip(
-            message: "Published • Click to open",
+            message: "Published • IEEE",
             direction: TooltipDirection.top,
             child: Container(
               width: 396 / 1.35,
@@ -60,7 +60,7 @@ class _ResearchPaperViewState extends State<ResearchPaperView> {
               height: 540 / 1.25,
               child: ResearchPaperCard(
                 imagePath: "assets/images/download.jpeg",
-                title: "Content-Based Anime Recommendation Using BERT & TF-IDF",
+                title: "Content-Based Anime Recommendation A Performance Comparitive Analysis Using BERT & TF-IDF.",
                 conference:
                     "International Conference on Grid and Parallel Computing (ICGPC-2025) - Springer",
                 gradientColors: [

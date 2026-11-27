@@ -1,3 +1,4 @@
+import 'package:ankur_portfolio/constants/constants.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -26,15 +27,22 @@ class _ActivityBarState extends State<ActivityBar> {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     return Container(
-      decoration: const BoxDecoration(color: Color(0xFF181926)),
-      width: screenWidth * (60 / 1920),
-      child: Padding(
-        padding: const EdgeInsets.only(
-          top: 12, 
-          left: 8, 
-          right: 8, 
-          bottom: 12
+      margin: EdgeInsets.only(top: 2, left: 4, bottom: 2),
+      decoration: BoxDecoration(
+        color: Color(0xFF181926),
+        borderRadius: BorderRadius.only(
+          topLeft: ProjectBorders.layoutCornerRadius, 
+          bottomLeft: ProjectBorders.layoutCornerRadius
         ),
+        border: Border(
+          bottom: BorderSide(color: Color(0xFF5b6078), width: 0.5),
+          left: BorderSide(color: Color(0xFF5b6078), width: 0.5),
+          top: BorderSide(color: Color(0xFF5b6078), width: 0.5)
+        ),
+      ),
+      width: screenWidth * (48 / 1920),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8, left: 8, right: 8, bottom: 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -48,7 +56,7 @@ class _ActivityBarState extends State<ActivityBar> {
                   weight: 1,
                   fill: 1,
                   color: widget.isOpen ? Colors.white : Colors.grey.shade200,
-                  size: 26,
+                  size: 22,
                 ),
               ),
             ),
@@ -65,12 +73,12 @@ class _ActivityBarState extends State<ActivityBar> {
                   weight: 1,
                   fill: 1,
                   color: widget.isOpen ? Colors.white : Colors.grey.shade200,
-                  size: 26,
+                  size: 22,
                 ),
               ),
             ),
 
-            const Spacer(), 
+            const Spacer(),
 
             // --- Accounts / Home Icon ---
             SideTooltip(
@@ -81,27 +89,27 @@ class _ActivityBarState extends State<ActivityBar> {
                   Bootstrap.person_circle,
                   weight: 1.5,
                   color: Colors.grey.shade200,
-                  size: 26,
+                  size: 22,
                 ),
               ),
             ),
             Gap(16),
-            SideTooltip(         
+            SideTooltip(
               message: "Settings · ",
               messageStatus: "Feature Upcoming",
               child: GestureDetector(
                 onTap: widget.onHomeTap,
                 child: SvgPicture.asset(
                   "assets/svg/settings01.svg",
-                  width: 26,
-                  height: 26,
+                  width: 22,
+                  height: 22,
                   colorFilter: ColorFilter.mode(
                     Colors.grey.shade200,
-                    BlendMode.srcIn
+                    BlendMode.srcIn,
                   ),
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),

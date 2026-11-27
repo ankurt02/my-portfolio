@@ -21,15 +21,22 @@ class ExplorePanelCardTwo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // final Color iconColor = customColor ?? Colors.white70;
-    const selectedColor = Color(0xFF37373D);
+    const selectedColor = Color(0xFF2A2D3F);
 
-    return Material(
-      color: isSelected ? selectedColor : Colors.transparent,
+    return MouseRegion(
+        cursor: SystemMouseCursors.click,
+      // color: isSelected ? selectedColor : Colors.transparent,
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          margin: const EdgeInsets.only(left: 36),
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          // Outer inset so the rounded pill doesn't touch the sidebar borders
+          margin: const EdgeInsets.symmetric(horizontal: 8),
+          // Inner padding keeps your original 36px left alignment (8 + 28 = 36)
+          padding: const EdgeInsets.only(left: 28, right: 8, top: 3, bottom: 3),
+          decoration: BoxDecoration(
+            color: isSelected ? selectedColor : Colors.transparent,
+            borderRadius: BorderRadius.circular(5),
+          ),
           child: Row(
             children: [
               SvgPicture.asset(

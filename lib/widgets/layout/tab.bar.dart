@@ -18,14 +18,15 @@ class EditorTabBar extends StatelessWidget {
 
         return Container(
           height: 30,
-          decoration: const BoxDecoration(
-            color: Color(0xFF1E2030),
+          decoration: BoxDecoration(
+            color: Color(0xFF24273a),
             border: Border(
               bottom: BorderSide(
                 color: Color(0xFF1E2030),
                 width: 1,
               ),
             ),
+            borderRadius: BorderRadius.all(Radius.circular(6))
           ),
           child: ListView.builder(
             scrollDirection: Axis.horizontal,

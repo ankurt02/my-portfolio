@@ -1,3 +1,4 @@
+import 'package:ankur_portfolio/constants/project.colors.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
@@ -37,7 +38,7 @@ class _ExplorerPanelCardOneState extends State<ExplorerPanelCardOne> {
           onTap: _toggleExpansion,
           child: Container(
             margin: const EdgeInsets.only(top: 0, left: 4, right: 2, bottom: 0),
-            padding: const EdgeInsets.only(top: 4, bottom: 4),
+            padding: const EdgeInsets.only(top: 3, bottom: 3),
             child: Row(
               children: [
                 AnimatedRotation(
@@ -45,14 +46,15 @@ class _ExplorerPanelCardOneState extends State<ExplorerPanelCardOne> {
                   duration: const Duration(milliseconds: 200),
                   child: Icon(
                     widget.iconName,
-                    size: 14,
-                    color: Colors.grey.shade300,
+                    size: 13,
+                    weight: 0.1,
+                    color: ProjectColors.primaryThemePurple,
                   ),
                 ),
-                const Gap(4),
+                const Gap(7),
                 if (widget.assetPath != null)
                   // SvgPicture.asset(widget.assetPath!, height: 20, width: 20),
-                  const Gap(6),
+                  // const Gap(6),
                 Text(
                   widget.tabName,
                   textAlign: TextAlign.center,
@@ -76,7 +78,7 @@ class _ExplorerPanelCardOneState extends State<ExplorerPanelCardOne> {
           crossFadeState: isExpanded
               ? CrossFadeState.showFirst
               : CrossFadeState.showSecond,
-          duration: const Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 150),
         ),
       ],
     );
