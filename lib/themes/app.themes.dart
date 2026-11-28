@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 enum APP_THEME_TYPE {
-  VS_CODE_ABYSS,
+  VS_CODE,
   MODERN_UI,
   DARK_THEME,
   HALLOWEEN_THEME,
@@ -53,6 +53,19 @@ class AppThemePalette {
   final dynamic ACTIVITY_BAR_ICONS;
   final Color GRADIENT_BUTTON_ICON;
 
+  // --- THEME PICKER DESIGN ---
+  final Color THEME_NAME_COLOR;
+  final Color THEME_DESC_COLOR;
+  final Color THEME_SELECT_BOUNDARY;
+  final Color THEME_SELECT_CHECK;
+  final Color THEME_ACTIVE;
+  final Color THEME_INACTIVE;
+
+  // --- THEME PALETTE COLORS ---
+  final Color PALETTE_1;
+  final Color PALETTE_2;
+  final Color PALETTE_3;
+
   const AppThemePalette({
     required this.TYPE,
     required this.THEME_NAME,
@@ -85,6 +98,15 @@ class AppThemePalette {
     required this.ICON_INACTIVE,
     required this.ACTIVITY_BAR_ICONS,
     required this.GRADIENT_BUTTON_ICON,
+    required this.THEME_ACTIVE,
+    required this.THEME_DESC_COLOR,
+    required this.THEME_INACTIVE,
+    required this.THEME_NAME_COLOR,
+    required this.THEME_SELECT_BOUNDARY,
+    required this.THEME_SELECT_CHECK,
+    required this.PALETTE_1,
+    required this.PALETTE_2,
+    required this.PALETTE_3,
   });
 
   ThemeData toMaterialTheme() {
@@ -152,6 +174,15 @@ class AppThemes {
     ICON_INACTIVE: Color(0xFF94A3B8),
     ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
     GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
+    THEME_ACTIVE: Color(0xFF6E738D),
+    THEME_DESC_COLOR: Color(0xFF6E738D),
+    THEME_INACTIVE: Color(0xFF6E738D),
+    THEME_NAME_COLOR: Color(0xFF6E738D),
+    THEME_SELECT_BOUNDARY: Color(0xFF6E738D),
+    THEME_SELECT_CHECK: Color(0xFF6E738D),
+    PALETTE_1: Color(0xFFF8FAFC),
+    PALETTE_2: Color(0xFF090E1A),
+    PALETTE_3: Color(0xFF6E738D),
   );
 
   // 2. DARK THEME
@@ -187,12 +218,21 @@ class AppThemes {
     ICON_INACTIVE: Color(0xFF9E9E9E),
     ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
     GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
+    THEME_ACTIVE: Color(0xFF6E738D),
+    THEME_DESC_COLOR: Color(0xFF6E738D),
+    THEME_INACTIVE: Color(0xFF6E738D),
+    THEME_NAME_COLOR: Color(0xFF6E738D),
+    THEME_SELECT_BOUNDARY: Color(0xFF6E738D),
+    THEME_SELECT_CHECK: Color(0xFF6E738D),
+    PALETTE_1: Color(0xFF007ACC),
+    PALETTE_2: Color(0xFF1C1C1C),
+    PALETTE_3: Color(0xFF6E738D),
   );
 
-  // 3. CURRENT THEME (Your existing midnight blue palette)
-  static const AppThemePalette VS_CODE_ABYSS = AppThemePalette(
-    TYPE: APP_THEME_TYPE.VS_CODE_ABYSS,
-    THEME_NAME: 'CURRENT THEME',
+  // 3. CURRENT THEME (existing midnight blue palette - Catppuccin Macchiato)
+  static const AppThemePalette VS_CODE = AppThemePalette(
+    TYPE: APP_THEME_TYPE.VS_CODE,
+    THEME_NAME: 'VS_CODE',
     THEME_SUBTITLE: 'Original midnight blue portfolio palette',
     BRIGHTNESS: Brightness.dark,
     PRIMARY_FONT: 'Roboto',
@@ -222,6 +262,15 @@ class AppThemes {
     ICON_INACTIVE: Color(0xFFEEEEEE),
     ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
     GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
+    THEME_ACTIVE: Color(0xFFCBCEDC),
+    THEME_DESC_COLOR: Color(0xFF6E738D),
+    THEME_INACTIVE: Color(0xFF6E738D),
+    THEME_NAME_COLOR: Color(0xFF6E738D),
+    THEME_SELECT_BOUNDARY: Color(0xFFC6A0F6),
+    THEME_SELECT_CHECK: Color(0xFFEED49F),
+    PALETTE_1: Color(0xFFC6A0F6),
+    PALETTE_2: Color(0xFF1E2030),
+    PALETTE_3: Color(0xFFEED49F),
   );
 
   // 4. HALLOWEEN THEME
@@ -257,6 +306,15 @@ class AppThemes {
     ICON_INACTIVE: Color(0xFFCBB8DE),
     ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
     GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
+    THEME_ACTIVE: Color(0xFF6E738D),
+    THEME_DESC_COLOR: Color(0xFF6E738D),
+    THEME_INACTIVE: Color(0xFF6E738D),
+    THEME_NAME_COLOR: Color(0xFF6E738D),
+    THEME_SELECT_BOUNDARY: Color(0xFF6E738D),
+    THEME_SELECT_CHECK: Color(0xFF6E738D),
+    PALETTE_1: Color(0xFFFF7518),
+    PALETTE_2: Color(0xFF1B1224),
+    PALETTE_3: Color(0xFF7CFC00),
   );
 
   // 5. LIGHT THEME (Minimalistic Monochrome)
@@ -292,10 +350,19 @@ class AppThemes {
     ICON_INACTIVE: Color(0xFF555555),
     ACTIVITY_BAR_ICONS: Color(0xFF6E738D),
     GRADIENT_BUTTON_ICON: Color(0xFF6E738D),
+    THEME_ACTIVE: Color(0xFF6E738D),
+    THEME_DESC_COLOR: Color(0xFF6E738D),
+    THEME_INACTIVE: Color(0xFF6E738D),
+    THEME_NAME_COLOR: Color(0xFF6E738D),
+    THEME_SELECT_BOUNDARY: Color(0xFF6E738D),
+    THEME_SELECT_CHECK: Color(0xFF6E738D),
+    PALETTE_1: Color(0xFFC6A0F6),
+    PALETTE_2: Color(0xFFC6A0F6),
+    PALETTE_3: Color(0xFFC6A0F6),
   );
 
   static const List<AppThemePalette> ALL_THEMES = [
-    VS_CODE_ABYSS,
+    VS_CODE,
     MODERN_UI,
     DARK_THEME,
     HALLOWEEN_THEME,

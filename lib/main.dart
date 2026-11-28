@@ -30,11 +30,14 @@ Future<void> main() async {
       child: const MyApp(),
     ),
   );
+  
   // runApp(DevicePreview(
   //   enabled: !kReleaseMode,
   //   builder: (context) => MyApp(), // Wrap your app
   // ),);
 }
+
+
 
 extension on BasicMessageChannel<Object?> {
   void setMethodCallHandler(Future<Null> Function(dynamic call) param0) {}
@@ -45,12 +48,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeProvider = context.watch<ThemeProvider>();
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: "Ankur",
-      theme: themeProvider.materialTheme,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
       routerConfig: router,
     );
   }
 }
+

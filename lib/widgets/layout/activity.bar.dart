@@ -33,7 +33,7 @@ class _ActivityBarState extends State<ActivityBar> {
     return Container(
       margin: EdgeInsets.only(top: 2, left: 4, bottom: 2),
       decoration: BoxDecoration(
-        color: Color(0xFF181926),
+        color: theme.ACTIVITY_BAR_BG,
         borderRadius: BorderRadius.only(
           topLeft: ProjectBorders.layoutCornerRadius, 
           bottomLeft: ProjectBorders.layoutCornerRadius,
