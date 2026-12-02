@@ -19,6 +19,7 @@ import 'package:ankur_portfolio/screens/projects/corporate.filter.dart';
 import 'package:ankur_portfolio/screens/projects/encrypt.it.dart';
 import 'package:ankur_portfolio/screens/projects/price.lense.dart';
 import 'package:ankur_portfolio/screens/projects/shikamaru.ai.dart';
+import 'package:ankur_portfolio/screens/projects/token.counter.dart';
 import 'package:ankur_portfolio/screens/skills/my.skills.dart';
 import 'package:ankur_portfolio/screens/splash.screen.dart';
 import 'package:flutter/material.dart';
@@ -83,6 +84,10 @@ final router = GoRouter(
         GoRoute(
           path: '/projects/encryptIt',
           pageBuilder: (context, state) => NoTransitionPage(child:  EncryptIt()),
+        ),
+        GoRoute(
+          path: '/projects/tokencounter',
+          pageBuilder: (context, state) => NoTransitionPage(child:  TokenCounterScreen()),
         ),
         GoRoute(
           path: '/social/linkedin',

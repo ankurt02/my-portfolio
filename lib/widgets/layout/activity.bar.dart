@@ -103,7 +103,7 @@ class _ActivityBarState extends State<ActivityBar> {
             ),
             Gap(16),
            SideTooltip(
-              message: "themes",
+              message: "Switch Theme",
               child: MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: GestureDetector(

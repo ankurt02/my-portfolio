@@ -122,6 +122,9 @@ class _TabItemState extends State<_TabItem> {
                 // Icon
                 SvgPicture.asset(
                   widget.tab.iconPath,
+                  colorFilter: widget.tab.iconPath.endsWith('golang.svg')
+      ? const ColorFilter.mode(Color(0xFF00ACD7), BlendMode.srcIn)
+      : null,
                   height: 16,
                   width: 16,
                 ),

@@ -215,6 +215,19 @@ class _ExplorerPanelState extends State<ExplorerPanel> {
                                 iconPath: 'assets/svg/python.svg',
                               ),
                         ),
+                        ExplorePanelCardTwo(
+                          assetPath: "assets/svg/golang.svg",
+                          customColor: Color(0xFF00ACD7),
+                          tabName: "tokenCounter.go",
+                          isSelected: currentLocation == "/projects/tokencounter",
+                          onTap:
+                              () => _handleFileTap(
+                                context,
+                                routePath: '/projects/tokencounter',
+                                title: 'token_counter.go',
+                                iconPath: 'assets/svg/golang.svg',
+                              ),
+                        ),
                       ],
                     ),
                 
