@@ -19,7 +19,10 @@ class _TokenCounterScreenState extends State<TokenCounterScreen> {
   final String _projectUrl = Links.tokencounter;
 
   Future<void> _launchProjectUrl() async {
-    if (!await launchUrl(Uri.parse(_projectUrl), mode: LaunchMode.externalApplication)) {
+    if (!await launchUrl(
+      Uri.parse(_projectUrl),
+      mode: LaunchMode.externalApplication,
+    )) {
       throw Exception('Could not launch $_projectUrl');
     }
   }
@@ -28,9 +31,7 @@ class _TokenCounterScreenState extends State<TokenCounterScreen> {
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>().currentTheme;
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFFE0E0E0),
-      ),
+      decoration: const BoxDecoration(color: Color(0xFFE0E0E0)),
       child: Column(
         children: [
           Gap(12),
@@ -41,6 +42,20 @@ class _TokenCounterScreenState extends State<TokenCounterScreen> {
               fontSize: 36,
               fontWeight: FontWeight.w500,
             ),
+          ),
+          Gap(4),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                "Currently available for Windows (x64) only",
+                style: GoogleFonts.roboto(
+                  fontWeight: FontWeight.w500,
+                  fontStyle: FontStyle.italic,
+                  color: Colors.grey.shade800,
+                ),
+              ),
+            ],
           ),
           const Spacer(),
           Row(
@@ -70,7 +85,7 @@ class _TokenCounterScreenState extends State<TokenCounterScreen> {
                 // const Gap(64),
                 Spacer(),
                 Text(
-                  "Explore the live project deployment:",
+                  "Download the offline Windows release:",
                   style: GoogleFonts.spaceMono(
                     color: Colors.black87,
                     fontSize: 14,
@@ -78,11 +93,14 @@ class _TokenCounterScreenState extends State<TokenCounterScreen> {
                 ),
                 const Gap(8),
                 GradientBorderButton(
-                  title: "Try Live Demo",
-                  icon: Icon(Icons.keyboard_arrow_right_rounded, color: theme.GRADIENT_BUTTON_ICON,),
+                  title: "Download Release",
+                  icon: Icon(
+                    Icons.file_download_rounded,
+                    color: theme.GRADIENT_BUTTON_ICON,
+                  ),
                   onTap: _launchProjectUrl,
                 ),
-                Gap(32)
+                Gap(32),
               ],
             ),
           ),
